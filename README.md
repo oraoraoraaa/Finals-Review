@@ -55,10 +55,7 @@ Finals-Review/
 2. **After studying / before switching machines:**
    Say:
    > `checkpoint`
-   The agent updates `PROGRESS.md`, `MISTAKES.md`, and `CHEATSHEET.md`. Then push:
-   ```bash
-   git add -A && git commit -m "study(OS): chapter X checkpoint" && git push
-   ```
+   The agent updates `PROGRESS.md`, `MISTAKES.md`, and `CHEATSHEET.md`, then automatically commits `<Course>/study/` and pushes to remote (or warns you if offline).
 
 ---
 

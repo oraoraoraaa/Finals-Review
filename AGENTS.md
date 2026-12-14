@@ -47,10 +47,13 @@ For every course folder `<Course>/`:
 When the user says `"checkpoint"`, `"pause"`, or finishes a chapter:
 1. Update `<Course>/study/PROGRESS.md` (chapter statuses + `## Resume Checkpoint` with exact deck, slide range, `INDEX.md` line range, and concrete next action).
 2. Update `<Course>/study/MISTAKES.md` and `<Course>/study/CHEATSHEET.md` with anything learned in the session.
-3. Remind the user to sync (do NOT commit or push automatically unless asked):
-   ```bash
-   git add -A && git commit -m "study(<Course>): <topic>" && git push
-   ```
+3. Auto-sync to remote:
+   - Check `git status --short` to confirm no unintended stray files are present.
+   - Stage `<Course>/study/` (plus `<Course>/slides_md/` if newly generated/updated), commit, and push:
+     ```bash
+     git add <Course>/study/ && git commit -m "study(<Course>): <short summary>" && git push
+     ```
+   - If `git push` fails (e.g., offline or non-fast-forward), keep the local commit and clearly warn the user to pull/push once back online (never force-push).
 
 ---
 

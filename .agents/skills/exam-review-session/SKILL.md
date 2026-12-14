@@ -54,7 +54,8 @@ When pausing, finishing a topic, or when the user says `"checkpoint"`:
    - Mark completed chapters/topics (`[x]` or `[~]`).
    - Rewrite `## Resume Checkpoint` with exact course, deck filename, next slide number, `INDEX.md` line range, and next question/subtopic.
 2. Ensure `<Course>/study/MISTAKES.md` and `<Course>/study/CHEATSHEET.md` reflect the session.
-3. Give the user the exact Git command to push state for the other machine (do not commit/push unless asked):
+3. Check `git status --short` to confirm no stray untracked files are swept in, then stage `<Course>/study/` (plus `<Course>/slides_md/` if newly generated/updated), commit, and push:
    ```bash
-   git add -A && git commit -m "study(<Course>): <short summary>" && git push
+   git add <Course>/study/ && git commit -m "study(<Course>): <short summary>" && git push
    ```
+4. If `git push` fails (e.g., offline school Wi-Fi or non-fast-forward), keep the local commit and clearly warn the user to pull/push once back online (never force-push).
