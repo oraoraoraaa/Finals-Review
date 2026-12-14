@@ -56,9 +56,21 @@ For every course folder `<Course>/`:
 When the user says `"checkpoint"`, `"pause"`, or finishes a chapter:
 1. Update `<Course>/study/PROGRESS.md` (chapter statuses, recalculated completion percentage in `## Exam Countdown & Progress`, and `## Resume Checkpoint` with exact deck, slide range, `INDEX.md` line range, and concrete next action).
 2. Update `<Course>/study/MISTAKES.md` and `<Course>/study/CHEATSHEET.md` with anything learned in the session.
-3. Auto-sync to remote:
+3. **Sync to Notion (`Miku's CS & AI Vault` → `Class Notes`):**
+   - **Target Vault & Database:** All course review notes live under **`Miku's CS & AI Vault` → `Class Notes`** (`collection://436286c2-044a-80e1-9b9c-000bff5df4e7`, DB URL `https://app.notion.com/p/436286c2044a80ebb315f6b840e78a79`).
+   - **Page Consolidation Rule (All Courses):** Keep the number of child pages inside each course page **small** for efficient exam review. **Append** new checkpoint sections to the matching existing thematic child page (`notion-update-page` with `insert_content`) whenever appropriate; create a new child page (`notion-create-pages` with `parent: { type: "page_id", page_id: ... }`) *only* when starting a new thematic group, and record its page ID/URL in `<Course>/study/PROGRESS.md`.
+   - **Per-Course Rules & Language Preferences:** Different courses have different language rules. Always check the **Course Notion Registry** below (and `<Course>/study/PROGRESS.md`) before writing. If a new course has no entry yet, ask the user for its target page(s) and language preference before creating Notion pages.
+   - **Offline Fallback:** If Notion MCP is unavailable or a write fails, keep local Markdown + Git sync intact, mark `Pending Notion Sync` in `<Course>/study/PROGRESS.md`, and clearly warn the user.
+
+   ### Course Notion Registry
+
+   | Course | Language Rule | Parent Page(s) in `Class Notes` | Thematic Child Groups |
+   | :--- | :--- | :--- | :--- |
+   | `Operating-System` | **Bilingual (Dual-Page, `Operating-System` only):** English in `Operating System Concepts`, Chinese in `操作系统原理` | EN: `436286c2-044a-8026-b946-de8736c512f9` (`https://app.notion.com/p/436286c2044a8026b946de8736c512f9`)<br>ZH: `436286c2-044a-80db-9ad7-f4ff3caca7f5` (`https://app.notion.com/p/436286c2044a80db9ad7f4ff3caca7f5`) | 4 consolidated pages per language:<br>1) Ch 1–5 OS Basics, Processes & CPU Scheduling<br>2) Ch 6–7 Sync & Deadlock<br>3) Ch 8–9 Memory & Virtual Memory<br>4) Ch 10, 12–13 File Systems, Disk & I/O |
+
+4. Auto-sync to remote:
    - Check `git status --short` to confirm no unintended stray files are present.
-   - Stage `<Course>/study/` (plus `<Course>/slides_md/` if newly generated/updated), commit, and push:
+   - Stage `<Course>/study/` (plus `<Course>/slides_md/` or rule updates if changed), commit, and push:
      ```bash
      git add <Course>/study/ && git commit -m "study(<Course>): <short summary>" && git push
      ```

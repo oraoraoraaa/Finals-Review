@@ -45,6 +45,19 @@
 
 ---
 
+## Notion Sync Map
+
+- **Rule (`Operating-System` only):** Bilingual dual-page under `Miku's CS & AI Vault / Class Notes` — English in `Operating System Concepts` (`436286c2-044a-8026-b946-de8736c512f9`), Chinese in `操作系统原理` (`436286c2-044a-80db-9ad7-f4ff3caca7f5`). Append to existing thematic child pages whenever appropriate.
+
+| Thematic Group | English Subpage (`Operating System Concepts`) | Chinese Subpage (`操作系统原理`) |
+| :--- | :--- | :--- |
+| Ch 1–5: OS Basics, Processes & CPU Scheduling | [OS Basics, Processes & CPU Scheduling (Ch 1–5)](https://app.notion.com/p/436286c2044a81668b24eba8a248041b) (`436286c2-044a-8166-8b24-eba8a248041b`) | [操作系统基础、进程与处理机调度（第1–5章）](https://app.notion.com/p/436286c2044a8125b4dde6d980040c6a) (`436286c2-044a-8125-b4dd-e6d980040c6a`) |
+| Ch 6–7: Sync & Deadlock | *(create on first checkpoint)* | *(create on first checkpoint)* |
+| Ch 8–9: Memory & Virtual Memory | *(create on first checkpoint)* | *(create on first checkpoint)* |
+| Ch 10, 12–13: File Systems, Disk & I/O | *(create on first checkpoint)* | *(create on first checkpoint)* |
+
+---
+
 ## Resume Checkpoint
 
 - **Current Phase:** Completed **Ch 5: CPU Scheduling** (`复习1-7章.md` S69–S82). Next up: **Ch 6: Synchronization & Semaphores** (Tier 1 core, directly builds on critical sections).

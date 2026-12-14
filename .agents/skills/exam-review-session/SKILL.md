@@ -59,8 +59,13 @@ When pausing, finishing a topic, or when the user says `"checkpoint"`:
    - Recalculate and update the completion percentage and slide count under `## Exam Countdown & Progress`.
    - Rewrite `## Resume Checkpoint` with exact course, deck filename, next slide number, `INDEX.md` line range, and next question/subtopic.
 2. Ensure `<Course>/study/MISTAKES.md` and `<Course>/study/CHEATSHEET.md` reflect the session.
-3. Check `git status --short` to confirm no stray untracked files are swept in, then stage `<Course>/study/` (plus `<Course>/slides_md/` if newly generated/updated), commit, and push:
+3. **Sync to Notion (`Miku's CS & AI Vault` → `Class Notes`):**
+   - Check `AGENTS.md` (`Course Notion Registry`) and `<Course>/study/PROGRESS.md` (`Notion Sync Map`) for the course's target parent page(s) and language rule (e.g., `Operating-System` uses dual English + Chinese pages).
+   - Read `notion://docs/notion-flavored-markdown-spec` before writing Notion content.
+   - **Consolidate pages:** Prefer appending to the matching existing thematic child page (`notion-update-page` with `insert_content`). Create a new child page only when starting a new thematic group, and record its page ID/URL in `<Course>/study/PROGRESS.md`.
+   - If Notion MCP is unavailable or fails, mark `Pending Notion Sync` in `PROGRESS.md` and warn the user.
+4. Check `git status --short` to confirm no stray untracked files are swept in, then stage `<Course>/study/` (plus `<Course>/slides_md/` if newly generated/updated), commit, and push:
    ```bash
    git add <Course>/study/ && git commit -m "study(<Course>): <short summary>" && git push
    ```
-4. If `git push` fails (e.g., offline school Wi-Fi or non-fast-forward), keep the local commit and clearly warn the user to pull/push once back online (never force-push).
+5. If `git push` fails (e.g., offline school Wi-Fi or non-fast-forward), keep the local commit and clearly warn the user to pull/push once back online (never force-push).
