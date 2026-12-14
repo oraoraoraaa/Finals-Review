@@ -2,6 +2,12 @@
 
 > Source index: [INDEX.md](../slides_md/INDEX.md)
 
+## Exam Countdown & Progress
+- **Exam Date & Time:** `2027-01-03 19:00` (local time)
+- **Progress:** `0%` (`0.0 / 16` roadmap units; `0 / 200` slides)
+- **Progress Formula:** `([x] * 1.0 + [~] * 0.5) / total_units * 100%`
+- **Pacing Note:** Reserve the final 2 days (`2027-01-01`–`2027-01-03`) for full `MISTAKES.md` sweeps, `CHEATSHEET.md` recall, and comprehensive calculation drills (`8-13章复习-2026.md` S83–S86).
+
 ## Status Legend
 - `[ ]` Not Started
 - `[~]` In Progress

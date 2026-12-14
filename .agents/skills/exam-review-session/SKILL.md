@@ -17,7 +17,11 @@ Follow this procedure whenever the user starts, resumes, or checkpoints a finals
    - `<Course>/study/PROGRESS.md`
    - `<Course>/study/MISTAKES.md`
    - `<Course>/slides_md/INDEX.md`
-3. Check `## Resume Checkpoint` in `PROGRESS.md` to confirm the current chapter, deck, slide number, and next action.
+3. Check `## Exam Countdown & Progress` and `## Resume Checkpoint` in `PROGRESS.md`. Compare `Exam Date & Time` against the real current date/time, and display a compact status line before teaching:
+   - **Progress:** `XX%` (`([x] * 1.0 + [~] * 0.5) / total_units * 100%`, plus slides covered)
+   - **Countdown:** remaining days/hours until the final exam
+   - **Pace & Mode:** required units/slides per remaining study day (keeping a 2-day final buffer when possible) and active mode (`Comfortable` >10d, `Tight` 4–10d or behind pace, `Crunch` <4d).
+   Adjust explanation depth and problem selection to match the active mode.
 
 ## 2. Warmup Blitz (If `MISTAKES.md` Has Unmastered Entries)
 
@@ -52,6 +56,7 @@ Follow this procedure whenever the user starts, resumes, or checkpoints a finals
 When pausing, finishing a topic, or when the user says `"checkpoint"`:
 1. Update `<Course>/study/PROGRESS.md`:
    - Mark completed chapters/topics (`[x]` or `[~]`).
+   - Recalculate and update the completion percentage and slide count under `## Exam Countdown & Progress`.
    - Rewrite `## Resume Checkpoint` with exact course, deck filename, next slide number, `INDEX.md` line range, and next question/subtopic.
 2. Ensure `<Course>/study/MISTAKES.md` and `<Course>/study/CHEATSHEET.md` reflect the session.
 3. Check `git status --short` to confirm no stray untracked files are swept in, then stage `<Course>/study/` (plus `<Course>/slides_md/` if newly generated/updated), commit, and push:
