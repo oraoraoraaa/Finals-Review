@@ -1,0 +1,14 @@
+# Raw slide decks (keep heavy PDFs/PPTs/PPTXs out of Git)
+**/raw_slides/
+
+# On-demand single-slide PNG renders
+.cache/
+
+# macOS / editor / Python / uv caches
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.uv-cache/
