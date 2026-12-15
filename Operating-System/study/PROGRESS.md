@@ -4,7 +4,7 @@
 
 ## Exam Countdown & Progress
 - **Exam Date & Time:** `2027-01-03 19:00` (local time)
-- **Progress:** `6.3%` (`1.0 / 16` roadmap units; `14 / 200` slides)
+- **Progress:** `12.5%` (`2.0 / 16` roadmap units; `35 / 200` slides)
 - **Progress Formula:** `([x] * 1.0 + [~] * 0.5) / total_units * 100%`
 - **Pacing Note:** Reserve the final 2 days (`2027-01-01`–`2027-01-03`) for full `MISTAKES.md` sweeps, `CHEATSHEET.md` recall, and comprehensive calculation drills (`8-13章复习-2026.md` S83–S86).
 
@@ -26,7 +26,7 @@
 | Ch 3: Processes & PCB | `复习1-7章.md` S38–S56 | `L392-L566` | Tier 1 | `[ ]` | State transitions, PCB, IPC, S51–S56 exercises |
 | Ch 4: Multithreading | `复习1-7章.md` S57–S68 | `L567-L711` | Tier 2 | `[ ]` | User vs kernel threads, M:1 / 1:1 / M:N, S67–S68 |
 | Ch 5: CPU Scheduling | `复习1-7章.md` S69–S82 | `L712-L950` | Tier 1 | `[x]` | Criteria, FCFS/SJF/RR/Priority/MLQ/MLFQ/HRRN, 408 problems S78–S82 (Mastered 2026-12-15) |
-| Ch 6: Synchronization & Semaphores | `复习1-7章.md` S83–S103 | `L951-L1214` | Tier 1 | `[ ]` | Critical section, P/V, Producer-Consumer, Reader-Writer, S101–S103 |
+| Ch 6: Synchronization & Semaphores | `复习1-7章.md` S83–S103 | `L951-L1214` | Tier 1 | `[x]` | Critical section, locks, P/V, Producer-Consumer, Reader-Writer, Dining Philosophers, Monitors, S101–S103 (Mastered 2026-12-15) |
 | Ch 7: Deadlock & Banker's Algorithm | `复习1-7章.md` S104–S114 | `L1215-L1375` | Tier 1 | `[ ]` | 4 conditions, Banker's vs detection, S111–S113 |
 
 ### Part II — `8-13章复习-2026.md` (86 Slides)
@@ -52,7 +52,7 @@
 | Thematic Group | English Subpage (`Operating System Concepts`) | Chinese Subpage (`操作系统原理`) |
 | :--- | :--- | :--- |
 | Ch 1–5: OS Basics, Processes & CPU Scheduling | [OS Basics, Processes & CPU Scheduling (Ch 1–5)](https://app.notion.com/p/436286c2044a81668b24eba8a248041b) (`436286c2-044a-8166-8b24-eba8a248041b`) | [操作系统基础、进程与处理机调度（第1–5章）](https://app.notion.com/p/436286c2044a8125b4dde6d980040c6a) (`436286c2-044a-8125-b4dd-e6d980040c6a`) |
-| Ch 6–7: Sync & Deadlock | *(create on first checkpoint)* | *(create on first checkpoint)* |
+| Ch 6–7: Sync & Deadlock | [Synchronization & Deadlock (Ch 6–7)](https://app.notion.com/p/437286c2044a8143b143d263c1b621c0) (`437286c2-044a-8143-b143-d263c1b621c0`) | [进程同步、信号量与死锁（第6–7章）](https://app.notion.com/p/437286c2044a816c9ffbceb63cffb6aa) (`437286c2-044a-816c-9ffb-ceb63cffb6aa`) |
 | Ch 8–9: Memory & Virtual Memory | *(create on first checkpoint)* | *(create on first checkpoint)* |
 | Ch 10, 12–13: File Systems, Disk & I/O | *(create on first checkpoint)* | *(create on first checkpoint)* |
 
@@ -60,7 +60,7 @@
 
 ## Resume Checkpoint
 
-- **Current Phase:** Completed **Ch 5: CPU Scheduling** (`复习1-7章.md` S69–S82). Next up: **Ch 6: Synchronization & Semaphores** (Tier 1 core, directly builds on critical sections).
-- **Next Chunk:** `复习1-7章.md` Slides 83–93 (`L951-L1089`) — Micro-Loop 6A: Critical-Section problem, busy-waiting vs non-busy-waiting, and `P`/`V` semaphore mechanics (full Ch 6 range: S83–S103, `L951-L1214`).
-- **Warmup Quiz Ready:** 2 active traps in `MISTAKES.md` (Ready Queue vs Waiting Queue; CPU Scheduling inside a Critical Section).
-- **Next Action:** Run a 2-question warmup blitz from `MISTAKES.md`, then start Ch 6 Micro-Loop 6A (`复习1-7章.md` S83–S93, `L951-L1089`).
+- **Current Phase:** Completed **Ch 6: Synchronization & Semaphores** (`复习1-7章.md` S83–S103). Next up: **Ch 7: Deadlock & Banker's Algorithm** (Tier 1 core).
+- **Next Chunk:** `复习1-7章.md` Slides 104–114 (`L1215-L1375`) — Deadlock 4 necessary conditions, prevention/avoidance/detection/recovery, Banker's algorithm safety trace, and S111–S113 exercises.
+- **Warmup Quiz Ready:** 4 active traps in `MISTAKES.md` (Ready Queue vs Waiting Queue; CPU Scheduling inside a Critical Section; Precedence Graph Branching & Negative Semaphore Init; Monitor Expressive Power vs. Counting Semaphores).
+- **Next Action:** Run a 2–4 question warmup blitz from `MISTAKES.md`, then start Ch 7 (`复习1-7章.md` S104–S114, `L1215-L1375`).
