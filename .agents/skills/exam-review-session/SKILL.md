@@ -43,8 +43,8 @@ Follow this procedure whenever the user starts, resumes, or checkpoints a finals
 ## 4. Active Recall Micro-Loops
 
 1. Triage the chunk: highlight **Tier 1** (must-master calculations/mechanisms) vs **Tier 2** (key distinctions) vs **Tier 3** (skip/skim).
-2. Explain the core mechanism concisely, citing `[<Deck> Slide N]`.
-3. Ask 1–2 targeted prediction or calculation questions and wait for the user's attempt.
+2. **Teach from first principles (`Final-Preview` Mode):** Assume the user is encountering the topic for the first time. Explain the intuition/analogy first, define all new terms/symbols/diagram conventions citing `[<Deck> Slide N]`, and walk through **one small concrete worked example** step-by-step before quizzing.
+3. Ask 1–2 targeted prediction or calculation questions that test **only** what was just taught (never blind-test untaught formulas or distinctions), and wait for the user's attempt.
 4. Review the user's answer:
    - Confirm what is correct.
    - Pinpoint the exact conceptual or arithmetic flaw and why it happened.

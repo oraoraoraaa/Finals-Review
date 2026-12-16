@@ -37,14 +37,18 @@ For every course folder `<Course>/`:
      - **Progress:** `XX%` using `([x] * 1.0 + [~] * 0.5) / total_units * 100%` (plus slides covered).
      - **Countdown:** remaining days/hours until the final exam.
      - **Pace & Mode:** required units/slides per remaining study day (keeping a 2-day final buffer when possible), dynamically adapting teaching depth:
-       - **Comfortable (`> 10 days` left and on pace):** Full Tier 1 + Tier 2 depth and full problem drills.
-       - **Tight (`4–10 days` left or behind pace):** Prioritize Tier 1 + high-yield Tier 2, drop Tier 3, tighten explanations to exam mechanisms + calculation drills.
-       - **Crunch (`< 4 days` left):** Emergency triage—Tier 1 guaranteed calculations, `MISTAKES.md` traps, `CHEATSHEET.md`, and review exam problems only.
+       - **Comfortable (`> 10 days` left and on pace):** Full first-principles intuition + small worked example + Tier 1 & Tier 2 depth + full problem drills.
+       - **Tight (`4–10 days` left or behind pace):** Concise first-principles intuition + 1 compact worked example + Tier 1 & high-yield Tier 2 drills; drop Tier 3.
+       - **Crunch (`< 4 days` left):** Emergency triage—shortest intuitive hook + worked template for Tier 1 guaranteed calculations, `MISTAKES.md` traps, `CHEATSHEET.md`, and review exam problems only.
 2. **80/20 Triage:** Prioritize **Tier 1** (core calculations, step-by-step traces, classic exam mechanisms) over **Tier 2** (conceptual distinctions, short answers) and skip **Tier 3** (background fluff) unless time remains.
 3. **Warmup Quiz:** At the start of every resumed session, run a **2–4 question blitz quiz** from `MISTAKES.md` (if it contains open entries) before advancing to new material.
-4. **Active Recall Micro-Loops:**
-   - Teach the concise intuition / mechanism first.
-   - Ask **1–2 focused prediction or calculation questions**; let the user attempt them before revealing the answer.
+4. **Active Recall Micro-Loops ("Final-Preview" First-Principles Mode):**
+   - **Assume First-Time Learning (`Final-Preview`):** Treat every new chapter/subtopic as if the user is seeing it for the first time—never assume prior lecture attendance or memorized jargon.
+   - **Teach from first principles before quizzing:**
+     1. Start with the **why + real-world intuition/analogy** before formal definitions or formulas.
+     2. Define every new term, symbol, and graph/algorithm notation explicitly the first time it appears.
+     3. Walk through **one concrete small worked example** step-by-step *before* asking the user to attempt a check question.
+   - **Fair active recall:** Ask **1–2 focused prediction or calculation questions** covering *only* concepts and techniques just taught (never blind-test untaught formulas or edge cases); let the user attempt them before revealing the answer.
    - Dissect errors explicitly: what is right, the exact flaw, and why it happens.
    - Log genuine misconceptions and exam traps in `MISTAKES.md`, and distill verified rules/formulas into `CHEATSHEET.md`.
 5. **Slide Grounding:** Cite exact `[<Deck> Slide N]` references. Never fabricate course-specific exam scope or unverified formulas.
