@@ -40,7 +40,21 @@
 - **Monitors (`Slides 99–100`):** `monitor = lock + condition variables`. Compiler enforces mutual exclusion; `x.wait()` unconditionally releases lock & sleeps (re-check with **`while`**, not `if`); `x.signal()` is a no-op if nobody waits; equivalent expressive power to semaphores via internal integer counters.
 
 ## Ch 7: Deadlock & Banker's Algorithm
-- *(To be filled during review)*
+- **Definition, 2 Causes & 4 Necessary Conditions (`复习1-7章.md Slides 106–107, 112`):** Set of blocked processes each holding a resource and waiting for one held by another in the set. Causes: limited resources + improper process advancement order (`进程推进顺序不当`). **4 Necessary Conditions** (must all hold): (1) **Mutual Exclusion (互斥)**, (2) **Hold and Wait (占有并等待)**, (3) **No Preemption (非抢占)**, (4) **Circular Wait (循环等待)**.
+- **3 Handling Strategies & Exam Rubric (`Slides 105, 108, 113`):**
+  - **Prevention (死锁预防):** Statically break 1 of 4 conditions (Hold & Wait: request all upfront; Circular Wait: strict resource ordering `资源有序分配`, note Slide 108 informally writes `资源静态分配`). **Easiest to implement, lowest resource utilization.**
+  - **Avoidance (死锁避免):** Dynamic safety check using upfront `Max` (single-instance: RAG with claim edges; multi-instance: **Banker's Algorithm**). Harder to implement, **highest resource utilization** *(per Slide 113)*.
+  - **Detection & Recovery (死锁检测与恢复):** Grant when available, detect periodically (single-instance: **Wait-For Graph**; multi-instance: **Deadlock Detection Algorithm**), recover via victim termination or preemption/rollback. **Hardest to implement, relatively high utilization.**
+- **RAG Cycles (`Slide 108`):** **Single-instance (`1` dot/type):** Cycle $\iff$ Deadlock (necessary & sufficient). **Multi-instance (`≥ 2` dots):** No cycle $\implies$ No deadlock; Cycle $\implies$ Deadlock *possible* (necessary, **not** sufficient—outside processes holding extra dots may finish and free them).
+- **Deadlock-Free Minimum Resources (Pigeonhole):** $R_{\min} = \sum_{i=1}^{n}(m_i - 1) + 1$ (for $n$ identical processes needing $m$ each: $n(m - 1) + 1$).
+- **Safe vs. Unsafe (`Slide 111`):** **Safe $\implies$ never deadlocks** ($\text{Safe} \cap \text{Deadlock} = \varnothing$); **Unsafe $\implies$ may deadlock** ($\text{Deadlock} \subset \text{Unsafe}$, since processes may never demand full `Need`).
+- **Banker's Algorithm (`Slides 109–110`):**
+  - **Request Check (`Request[i]`):** (1) `Request[i] <= Need[i]` (else Error), (2) `Request[i] <= Available` (else Wait), (3) trial state (`Available -= Request[i]`, `Allocation[i] += Request[i]`, `Need[i] -= Request[i]`), (4) run Safety Check; if Safe → grant, else rollback & wait.
+  - **Safety Check (`O(m·n²)`):** `Work = Available`, all `Finish[i] = false`; greedily pick any `Need[i] <= Work` → `Work += Allocation[i]`, `Finish[i] = true`. **No backtracking needed** because `Allocation[i] >= 0` makes `Work` monotonically non-decreasing.
+- **Banker's Safety vs. Multi-Instance Deadlock Detection (`Slides 109–110`):**
+  - **Init:** All `Finish[i] = false` (Banker's) vs. `Finish[i] = (Allocation[i] == 0)` (Detection).
+  - **Condition:** `Need[i] <= Work` (Banker's) vs. `Request[i] <= Work` (Detection).
+  - **Conclusion:** Some `false` → **Unsafe** (deadlock possible) vs. some `false` → **Already deadlocked right now**, and `{ P_i | Finish[i] == false }` are the exact deadlocked processes.
 
 ## Ch 8–9: Main Memory & Virtual Memory
 - *(To be filled during review)*
